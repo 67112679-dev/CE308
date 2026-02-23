@@ -1,22 +1,12 @@
 import { Stack } from 'expo-router';
 
-export default function Layout() {
+export default function RootLayout() {
   return (
     <Stack>
-      <Stack.Screen
-        name="index"
-        options={{
-          title: 'Hello World App', // ชื่อที่แสดงใน header
-          headerStyle: {
-            backgroundColor: '#4F46E5', // สีพื้นหลังของ header
-          },
-          headerTintColor: '#FFFFFF', // สีของข้อความใน header
-          headerTitleStyle: {
-            fontWeight: 'bold',
-            fontSize: 20,
-          },
-        }}
-      />
+      {/* ซ่อน Header สำหรับกลุ่มหน้า Tabs */}
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      {/* แสดง Header สำหรับหน้า Details */}
+      <Stack.Screen name="details" options={{ title: 'Product Details', headerTintColor: '#fff', headerStyle: { backgroundColor: '#f4511e' } }} />
     </Stack>
   );
 }
